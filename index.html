@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dahee Chun — Neural & Wearable Bioengineering for Human-Centered Health AI</title>
+<meta name="description" content="Dahee Chun builds intelligent systems that read physiological and neural signals — wearables, EEG, and bio-optical imaging — and applies machine learning and human-centered design to health, accessibility, and well-being.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>〰️</text></svg>">
+<style>
+:root{
+  --ink:#16202e; --ink-soft:#43506b; --paper:#faf8f4; --card:#ffffff;
+  --navy:#101d33; --navy-2:#182a47; --coral:#e2725b; --coral-soft:#f4c7bc;
+  --gold:#e0a93f; --teal:#3e7c8f; --line:#e6e0d6;
+  --shadow:0 10px 30px rgba(22,32,46,.08); --shadow-lg:0 18px 50px rgba(22,32,46,.14);
+  --r:16px; --max:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:16.5px}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,'Times New Roman',serif}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
+h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+.lead{color:var(--ink-soft);max-width:760px;font-size:1.06rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none} .waves path{animation:none!important}}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s;padding:18px 0}
+nav.scrolled{background:rgba(250,248,244,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;letter-spacing:.01em;transition:color .3s}
+nav.scrolled .logo{color:var(--ink)}
+.logo b{color:var(--coral)}
+.navlinks{display:flex;gap:26px;list-style:none}
+.navlinks a{font-size:.86rem;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.85);transition:color .3s}
+nav.scrolled .navlinks a{color:var(--ink-soft)}
+.navlinks a:hover{color:var(--coral);text-decoration:none}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;width:34px;height:30px;position:relative}
+.menu-btn span{position:absolute;left:4px;right:4px;height:2.5px;border-radius:2px;background:#fff;transition:all .3s}
+nav.scrolled .menu-btn span{background:var(--ink)}
+.menu-btn span:nth-child(1){top:6px}.menu-btn span:nth-child(2){top:14px}.menu-btn span:nth-child(3){top:22px}
+@media(max-width:880px){
+  .menu-btn{display:block}
+  .navlinks{position:fixed;inset:0;background:var(--navy);flex-direction:column;align-items:center;justify-content:center;gap:34px;transform:translateY(-100%);visibility:hidden;opacity:0;transition:transform .35s ease,opacity .3s ease,visibility 0s .35s}
+  .navlinks.open{transform:none;visibility:visible;opacity:1;transition:transform .35s ease,opacity .3s ease,visibility 0s}
+  .navlinks a{font-size:1.15rem;color:#fff!important}
+}
+
+/* ---------- HERO ---------- */
+header{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 58%,#20375c 100%);color:#fff;overflow:hidden}
+.hero{position:relative;z-index:2;padding:170px 0 120px}
+.hero .hello{font-size:.95rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(2.9rem,7vw,4.9rem);font-weight:600;line-height:1.04;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--coral-soft)}
+.hero .tag{margin-top:26px;font-size:clamp(1.05rem,2vw,1.3rem);max-width:640px;color:rgba(255,255,255,.86);font-weight:300}
+.hero .tag b{font-weight:600;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;padding:9px 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.07)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 24px rgba(226,114,91,.35)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.waves{position:absolute;left:0;right:0;bottom:-2px;z-index:1;pointer-events:none}
+.waves path{animation:drift 14s ease-in-out infinite alternate}
+.waves path:nth-child(2){animation-duration:19s}
+.waves path:nth-child(3){animation-duration:24s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+.about-text p{margin-bottom:18px;color:var(--ink-soft)}
+.about-text p b{color:var(--ink)}
+.factbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px}
+.factbox h3{font-size:1.05rem;margin-bottom:16px;color:var(--ink)}
+.fact{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
+.fact:first-of-type{border-top:0}
+.fact .k{min-width:112px;font-weight:700;color:var(--coral);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+@media(max-width:880px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- THEMES ---------- */
+#themes{background:linear-gradient(180deg,#f3efe7,var(--paper))}
+.themes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:46px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.theme:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.theme::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--tc,var(--coral))}
+.theme .ico{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tc,var(--coral)) 12%,white);margin-bottom:18px}
+.theme .ico svg{width:27px;height:27px;stroke:var(--tc,var(--coral))}
+.theme h3{font-size:1.28rem;margin-bottom:10px}
+.theme p{color:var(--ink-soft);font-size:.95rem}
+.theme .rel{margin-top:16px;font-size:.8rem;font-weight:600;color:var(--tc,var(--coral));letter-spacing:.03em}
+@media(max-width:760px){.themes-grid{grid-template-columns:1fr}}
+
+/* ---------- PROJECTS ---------- */
+.proj{display:grid;grid-template-columns:200px 1fr;gap:34px;padding:44px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.proj .meta .venue{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--vc,var(--teal));padding:6px 12px;border-radius:7px;margin-bottom:12px}
+.proj .meta .year{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;color:var(--ink);display:block}
+.proj .meta .role{font-size:.82rem;color:var(--ink-soft);margin-top:4px}
+.proj h3{font-size:1.45rem;margin-bottom:6px}
+.proj h3 .award{font-size:.85rem;color:var(--gold);font-family:'Inter',sans-serif;font-weight:700;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.proj .sub{font-style:italic;color:var(--ink-soft);font-size:.95rem;margin-bottom:14px}
+.proj p{color:var(--ink-soft);font-size:.97rem;margin-bottom:14px}
+.proj ul{list-style:none;margin-bottom:14px}
+.proj li{position:relative;padding-left:22px;margin-bottom:8px;color:var(--ink-soft);font-size:.93rem}
+.proj li::before{content:"—";position:absolute;left:0;color:var(--coral);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.74rem;font-weight:600;color:var(--teal);background:#e8f0f2;border-radius:6px;padding:4px 10px}
+.doi{font-size:.85rem;font-weight:600}
+@media(max-width:760px){.proj{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- PUBLICATIONS ---------- */
+#pubs{background:var(--navy);color:#fff}
+#pubs h2,#pubs .kicker{color:#fff}
+#pubs .kicker{color:var(--gold)}
+.pub{display:grid;grid-template-columns:54px 1fr;gap:20px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
+.pub:first-of-type{border-top:0;margin-top:34px}
+.pub .num{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--coral-soft)}
+.pub .t{font-weight:600;font-size:1.02rem;margin-bottom:4px}
+.pub .a{font-size:.88rem;color:rgba(255,255,255,.75)}
+.pub .a b{color:#fff}
+.pub .v{font-size:.85rem;color:var(--gold);margin-top:4px;font-weight:600}
+.pub a{color:#9fd0dd}
+.bookrow{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:.9rem;color:rgba(255,255,255,.75)}
+.bookrow b{color:#fff}
+
+/* ---------- JOURNEY ---------- */
+.timeline{position:relative;margin-top:52px;padding-left:36px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2.5px;background:linear-gradient(var(--coral),var(--teal))}
+.tl{position:relative;padding-bottom:38px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-33px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3.5px solid var(--coral)}
+.tl.alt::before{border-color:var(--teal)}
+.tl .yr{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;color:var(--coral)}
+.tl.alt .yr{color:var(--teal)}
+.tl h4{font-size:1.06rem;margin:3px 0 5px}
+.tl p{color:var(--ink-soft);font-size:.92rem;max-width:640px}
+
+/* ---------- HONORS ---------- */
+#honors{background:linear-gradient(180deg,#f3efe7,var(--paper))}
+.honor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.honor{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.honor .hy{font-size:.78rem;font-weight:700;color:var(--coral);letter-spacing:.06em}
+.honor h4{font-size:1.02rem;margin:6px 0 4px}
+.honor p{font-size:.85rem;color:var(--ink-soft)}
+@media(max-width:880px){.honor-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.honor-grid{grid-template-columns:1fr}}
+
+/* ---------- SERVICE ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.svc{border-left:3px solid var(--coral);padding:4px 0 4px 22px}
+.svc h4{font-size:1.05rem;margin-bottom:6px}
+.svc p{font-size:.9rem;color:var(--ink-soft)}
+.svc .n{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;color:var(--coral);display:block;margin-bottom:4px}
+@media(max-width:760px){.svc-grid{grid-template-columns:1fr}}
+
+/* ---------- CONTACT ---------- */
+#contact{background:var(--navy);color:#fff;text-align:center}
+#contact .kicker{color:var(--gold)}
+#contact h2{color:#fff}
+#contact .lead{margin:0 auto 36px;color:rgba(255,255,255,.8)}
+#contact .btn-primary{font-size:1.05rem;padding:16px 34px}
+#contact .links{margin-top:26px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-size:.95rem}
+#contact .links a{color:#9fd0dd;font-weight:600}
+footer{background:#0b1524;color:rgba(255,255,255,.55);text-align:center;padding:26px 0;font-size:.82rem}
+footer a{color:rgba(255,255,255,.75)}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Dahee <b>Chun</b></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#themes">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#pubs">Publications</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="top">
+  <div class="wrap hero">
+    <div class="hello">Hello, I am</div>
+    <h1>Dahee Chun<br><em>I read the body's signals<br>to build technology that cares.</em></h1>
+    <p class="tag"><b>B.S. candidate in Biology &amp; Data Science/AI at Taejae University, Seoul</b> — working at the intersection of <b>wearable biosensing, neural signal processing, and human-centered health AI</b>. Prospective PhD student, Fall 2027.</p>
+    <div class="chips">
+      <span class="chip"><span class="dot"></span>1st Place Worldwide — ACM CHI 2025 Student Design Competition</span>
+      <span class="chip"><span class="dot"></span>First-author journal publication (JKSCI)</span>
+      <span class="chip"><span class="dot"></span>Entered university at 15 — youngest, top entrance score</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:daheechun@taejae.ac.kr">Get in touch</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/daheechun" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="#projects">See my work ↓</a>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,90 C120,60 240,120 360,95 C480,70 600,110 720,88 C840,66 960,118 1080,92 C1200,66 1320,108 1500,84 L1500,170 L0,170 Z" fill="rgba(226,114,91,.16)"/>
+    <path d="M0,115 C150,90 300,135 450,112 C600,89 750,132 900,110 C1050,88 1200,130 1500,105 L1500,170 L0,170 Z" fill="rgba(224,169,63,.14)"/>
+    <path d="M0,140 C180,120 360,155 540,138 C720,121 900,152 1080,136 C1260,120 1380,148 1500,134 L1500,170 L0,170 Z" fill="#faf8f4"/>
+  </svg>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="kicker">About</span>
+        <h2>Sensing, modeling,<br>and designing — together.</h2>
+        <p>I entered university at fifteen. Three years later, I have a <b>first-author world-first at ACM CHI</b>, a <b>first-author journal paper</b>, a <b>solo-authored empirical study</b>, and a <b>self-designed optical-imaging research protocol</b>. What connects them is a single conviction: technology that claims to understand the human body must earn that claim.</p>
+        <p>My work spans three layers that I believe must be practiced together. <b>Sensing</b> — wearable biosignals (EDA, heart rate, skin temperature, accelerometry), EEG, and bio-optical imaging. <b>Modeling</b> — machine learning and statistics rigorous enough to say when a signal does <i>not</i> carry the information we hope it does. <b>Human-centered design</b> — assistive systems for people with dementia and ALS, built around dignity and autonomy rather than surveillance.</p>
+        <p>I am preparing to apply for <b>PhD programs in Biomedical Engineering and Computer Science (Fall 2027)</b>, aiming to build trustworthy wearable and neural health systems — accurate about what they measure, and honest about what they cannot.</p>
+      </div>
+      <aside class="factbox reveal">
+        <h3>Quick facts</h3>
+        <div class="fact"><span class="k">Degree</span><span>B.S. Natural Sciences (Biology) + Data Science/AI, Taejae University — expected June 2027</span></div>
+        <div class="fact"><span class="k">Admission</span><span>Youngest student (15) with the highest entrance score, inaugural cohort — Matriculation Award</span></div>
+        <div class="fact"><span class="k">Focus</span><span>Neural &amp; wearable bioengineering · affective computing · accessible health technology</span></div>
+        <div class="fact"><span class="k">Languages</span><span>Korean (native) · English (fluent)</span></div>
+        <div class="fact"><span class="k">Beyond lab</span><span>537 volunteer hours · STEM instructor in Cambodia (KOICA) · robotics mentor</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH THEMES ============ -->
+<section id="themes">
+  <div class="wrap">
+    <span class="kicker reveal">Research Themes</span>
+    <h2 class="reveal">Four threads, one direction</h2>
+    <p class="lead reveal">Every project I build weaves together at least two of these threads — reading signals from the body, and turning them into help for the people who need it most.</p>
+    <div class="themes-grid">
+      <div class="theme reveal" style="--tc:#e2725b">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-7 4 14 3-10 2 3h4"/></svg></div>
+        <h3>Wearable &amp; Mobile Health Sensing</h3>
+        <p>Do wearable signals really measure what we claim? I validate EDA, heart rate, skin temperature, and accelerometry against ground truth — and design the studies rigorously enough to trust a null result.</p>
+        <div class="rel">→ Stress-Validation Study · PACE AI · Watch-Out</div>
+      </div>
+      <div class="theme reveal" style="--tc:#3e7c8f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2.1-1.4 3.4v1a3 3 0 0 1-6 0v-1c0-1.3-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 22h6"/></svg></div>
+        <h3>Neural Signals, BCI &amp; Affective Computing</h3>
+        <p>Decoding emotion from EEG for people who can no longer express it — locked-in syndrome and late-stage ALS — and rendering it as shared, ambient presence rather than surveillance.</p>
+        <div class="rel">→ NeuroMuse+ (DIS 2026 submission)</div>
+      </div>
+      <div class="theme reveal" style="--tc:#e0a93f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z"/></svg></div>
+        <h3>Human-Centered &amp; Accessible Design</h3>
+        <p>Assistive technology that preserves autonomy: a wearable system for Alzheimer's wandering that intervenes progressively, not preemptively — 1st place worldwide at CHI 2025.</p>
+        <div class="rel">→ Watch-Out · NeuroMuse+ · Smart Disaster Window</div>
+      </div>
+      <div class="theme reveal" style="--tc:#7a5ba6">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/></svg></div>
+        <h3>Bio-Optics &amp; Live-Cell Imaging</h3>
+        <p>Making living tissue transparent: a self-designed protocol extending tartrazine refractive-index-matched clearing (Science 2024 lineage) to live stem cells and 3D embryoid bodies.</p>
+        <div class="rel">→ Tartrazine Optical-Clearing Protocol</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <span class="kicker reveal">Featured Projects</span>
+    <h2 class="reveal">Selected work, 2023 — 2026</h2>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#e2725b">ACM CHI 2025</span>
+        <span class="year">2025</span>
+        <span class="role">First author · Yokohama, Japan</span>
+      </div>
+      <div>
+        <h3>Watch-Out <span class="award">🏆 1st Place Worldwide, Student Design Competition</span></h3>
+        <p class="sub">Real-time tracking and assistance for wandering Alzheimer's patients using wearable technology</p>
+        <p>Six in ten people with dementia will wander. Existing solutions either confine patients or put caregivers under constant strain. Watch-Out takes a different stance: preserve the patient's autonomy first, and let technology intervene progressively.</p>
+        <ul>
+          <li>Integrated smartwatch + NFC smart door lock + caregiver app with real-time GPS and geofencing</li>
+          <li>A haptic-and-voice digital compass guides safe, independent walks home</li>
+          <li>Layered intervention: conscious-exit verification → guidance → community-assisted emergency response</li>
+        </ul>
+        <p class="doi">DOI: <a href="https://doi.org/10.1145/3706599.3720308" target="_blank" rel="noopener">10.1145/3706599.3720308</a></p>
+        <div class="tags"><span>Wearables</span><span>Accessibility</span><span>Interaction Design</span><span>GPS / Geofencing</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#3e7c8f">Solo Research</span>
+        <span class="year">2026</span>
+        <span class="role">Sole author</span>
+      </div>
+      <div>
+        <h3>Do Wearable Signals Track Felt Stress?</h3>
+        <p class="sub">A rigorous validation of EDA, heart rate &amp; skin temperature against self-reported stress (Empatica E4, n = 33)</p>
+        <p>Hundreds of millions of wearables report a "stress score" — but do the underlying signals track how stressed people actually feel? I designed and executed this study alone, end to end.</p>
+        <ul>
+          <li>Showed mean-EDA suffers cancellation artifacts on wrist devices; introduced an EDA-variability (SD) feature instead</li>
+          <li>3σ artifact removal, baseline-delta normalization, Spearman + paired t-tests across cognitive vs. emotional stressors</li>
+          <li>Result: a robust null — no signal tracked felt stress in any of six conditions, while subjective ratings differed sharply (p &lt; .001)</li>
+          <li>A direct empirical challenge to the validity of commercial wearable stress scores</li>
+        </ul>
+        <div class="tags"><span>EDA / GSR</span><span>Signal Processing</span><span>Statistics</span><span>Digital-Health Validation</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#7a5ba6">ACM DIS 2026</span>
+        <span class="year">2026</span>
+        <span class="role">First author · submitted</span>
+      </div>
+      <div>
+        <h3>NeuroMuse+</h3>
+        <p class="sub">A multisensory installation for shared emotional expression between locked-in patients and caregivers</p>
+        <p>For people with late-stage ALS and locked-in syndrome, emotion doesn't disappear — it becomes trapped. NeuroMuse+ asks a new question: not "how can patients speak?", but <i>"how can emotional presence be shared?"</i></p>
+        <ul>
+          <li>BiLSTM decodes 7 emotions from EEG (SEED-VII); a temporal-cropping preprocessing step raised accuracy 45.4% → 56% (+10 pp over XGBoost / CNN / Transformer baselines)</li>
+          <li>Predictions map to Valence-Arousal-Dominance and drive overlapping water-ripple light projections — two people's emotions in one shared atmosphere</li>
+          <li>Ethics by design: no readable emotion labels; ambient rendering resists emotional surveillance of vulnerable users</li>
+        </ul>
+        <div class="tags"><span>EEG</span><span>BiLSTM</span><span>Affective Computing</span><span>ALS / Locked-in</span><span>Installation</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#5b7c99">ML Systems</span>
+        <span class="year">2026</span>
+        <span class="role">Co-author · team of 3</span>
+      </div>
+      <div>
+        <h3>PACE AI — Detecting Intoxication from Smartphone Accelerometry</h3>
+        <p class="sub">Four model families, one honest evaluation (UCI Bar Crawl, 27k windows, 13 subjects)</p>
+        <p>Can a pocketed phone tell when its owner is over the legal limit? More interesting than the answer: what it takes to evaluate that claim honestly.</p>
+        <ul>
+          <li>L2 logistic, tree ensembles, a Conformer on log-mel spectrograms, and a cost-sensitive POMDP with Bayesian belief filtering — all under strict participant-disjoint 5-fold CV</li>
+          <li>Traced the POMDP's failure to an information bottleneck (~0.02 bits/window) — objective-function curvature, not architecture, drives behavior</li>
+          <li>Closed with sample-bias analysis and a three-tier human-in-the-loop deployment protocol</li>
+        </ul>
+        <div class="tags"><span>Conformer</span><span>POMDP</span><span>Mobile Sensing</span><span>Responsible AI</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#b0652f">JKSCI Journal</span>
+        <span class="year">2025</span>
+        <span class="role">First author · patent filed</span>
+      </div>
+      <div>
+        <h3>AI-Driven Smart IoT Security &amp; Disaster Window</h3>
+        <p class="sub">Journal of the Korea Society of Computer and Information 30(6) · Korean patent application 10-2026-0029503</p>
+        <p>Security bars protect homes — until a fire turns them into a trap. This system fuses in-home sensors, meteorological data, and official disaster alerts to release the bars exactly when escape matters.</p>
+        <ul>
+          <li>Detects fire/flood events 127 seconds earlier at 98.7% accuracy via multi-source sensor fusion</li>
+          <li>Rapid actuation releases fixed bars within 5 seconds of automated threat verification</li>
+          <li>Sensor cross-checking + probabilistic thresholds + backup power → 98% operational stability, 89.5% faster evacuation</li>
+        </ul>
+        <p class="doi">DOI: <a href="https://doi.org/10.9708/jksci.2025.30.06.147" target="_blank" rel="noopener">10.9708/jksci.2025.30.06.147</a></p>
+        <div class="tags"><span>Sensor Fusion</span><span>IoT</span><span>Embedded Control</span><span>Safety Engineering</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#7a5ba6">Research Internship</span>
+        <span class="year">2026</span>
+        <span class="role">Self-designed protocol</span>
+      </div>
+      <div>
+        <h3>Tartrazine Optical Clearing for Live Stem-Cell Imaging</h3>
+        <p class="sub">Extending the "transparent mouse" (Science 2024 lineage) to live 2D stem cells and 3D embryoid bodies</p>
+        <p>A common food dye can make living tissue transparent through refractive-index matching. No study had tested this across a 2D-to-3D stem-cell system — so I designed the protocol myself.</p>
+        <ul>
+          <li>Fixed 0.47 M validated baseline; cryoprotectant co-formulations dosed for equal refractive-index contribution, with DMSO honestly capped at its safety limit</li>
+          <li>Staged 2D → embryoid-body testing with osmolality-matched controls to separate osmotic from mechanical protection</li>
+          <li>2-photon imaging-depth and reversibility validation as the end-point</li>
+        </ul>
+        <div class="tags"><span>Bio-Optics</span><span>Tissue Clearing</span><span>Stem Cells</span><span>2-Photon Imaging</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="pubs">
+  <div class="wrap">
+    <span class="kicker reveal">Publications</span>
+    <h2 class="reveal">Peer-reviewed &amp; submitted</h2>
+    <div class="pub reveal">
+      <div class="num">01</div>
+      <div>
+        <div class="t">Watch-Out: Real-Time Tracking and Assistance for Wandering Alzheimer's Patients Using Wearable Technology</div>
+        <div class="a"><b>Dahee Chun</b>, Dawit Chun, Yoonmin Cha, Lina Jellibi, Sung Jun Park</div>
+        <div class="v">ACM CHI 2025 Extended Abstracts — 🏆 1st Place, Student Design Competition · <a href="https://doi.org/10.1145/3706599.3720308" target="_blank" rel="noopener">doi:10.1145/3706599.3720308</a></div>
+      </div>
+    </div>
+    <div class="pub reveal">
+      <div class="num">02</div>
+      <div>
+        <div class="t">AI-Driven Smart IoT Security Window Optimization System for Disaster Response</div>
+        <div class="a"><b>Dahee Chun</b>, Dawit Chun, Woohyeon Hwang</div>
+        <div class="v">Journal of the Korea Society of Computer and Information 30(6), 2025 · <a href="https://doi.org/10.9708/jksci.2025.30.06.147" target="_blank" rel="noopener">doi:10.9708/jksci.2025.30.06.147</a></div>
+      </div>
+    </div>
+    <div class="pub reveal">
+      <div class="num">03</div>
+      <div>
+        <div class="t">NeuroMuse+: A Multisensory Installation for Shared Emotional Expression Between Locked-in Syndrome Patients and Caregivers</div>
+        <div class="a"><b>Dahee Chun</b>, Hyein Kim</div>
+        <div class="v">Submitted to ACM DIS 2026</div>
+      </div>
+    </div>
+    <div class="pub reveal">
+      <div class="num">04</div>
+      <div>
+        <div class="t">IoT-Implemented Environmental Hydroelectric Shower Module</div>
+        <div class="a"><b>Dahee Chun</b>, Dawit Chun, Woohyeon Hwang</div>
+        <div class="v">Korea Association of Creativity, 2023</div>
+      </div>
+    </div>
+    <div class="bookrow reveal">
+      <b>Books (co-author):</b> You Can Create Anything with Gemini NotebookLM (2026, ISBN 9791193965276) · ChatGPT: Practical AI for the Classroom (2024, ISBN 9788970930084) · A Year at Taejae, vols. 1–3 (2024)
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <div class="wrap">
+    <span class="kicker reveal">Journey</span>
+    <h2 class="reveal">From a robotics festival to CHI — in five years</h2>
+    <div class="timeline">
+      <div class="tl reveal"><span class="yr">2021</span><h4>First hardware award, age 13</h4><p>Bronze Prize, Geumcheon Science Festival Creative Robot Contest — the start of building things that move.</p></div>
+      <div class="tl alt reveal"><span class="yr">2022</span><h4>Gold at the national level · teaching abroad</h4><p>Gold Prize at the KSME National Student Design Competition. First summer in Phnom Penh teaching Arduino and robotics to 30 Cambodian science teachers (KOICA).</p></div>
+      <div class="tl reveal"><span class="yr">2023</span><h4>University at 15</h4><p>Admitted to Taejae University's inaugural cohort as its youngest student with the top entrance score. Visiting student in the bioinformatics lab of Prof. Semin Lee at UNIST — first exposure to cancer genomics. First co-authored publication (KAC).</p></div>
+      <div class="tl alt reveal"><span class="yr">2024</span><h4>Research takes shape</h4><p>Excellence Paper Award, KSCI Winter Conference. AI Leader Award, CoGAI Interactive GPT Contest. Machine learning &amp; deep learning coursework meets biosignals.</p></div>
+      <div class="tl reveal"><span class="yr">2025</span><h4>World stage</h4><p>🏆 1st Place worldwide, ACM CHI Student Design Competition (Yokohama). First-author journal paper in JKSCI. 1st Place, Oxford-Stanford-Taejae AI Sustainability Policy Debate. 2nd Place, International Robot Olympiad Autonomous Driving.</p></div>
+      <div class="tl alt reveal"><span class="yr">2026</span><h4>Deepening — signals, cells, and honest ML</h4><p>Solo wearable-stress validation study. NeuroMuse+ submitted to ACM DIS 2026. PACE AI accelerometry study. Self-designed tartrazine optical-clearing protocol for live stem-cell imaging. Preparing PhD applications for Fall 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HONORS ============ -->
+<section id="honors">
+  <div class="wrap">
+    <span class="kicker reveal">Honors &amp; Awards</span>
+    <h2 class="reveal">Recognition along the way</h2>
+    <div class="honor-grid">
+      <div class="honor reveal"><div class="hy">2025 · INTERNATIONAL</div><h4>🏆 ACM CHI Student Design Competition — 1st Place</h4><p>World's premier human-computer interaction conference, Yokohama</p></div>
+      <div class="honor reveal"><div class="hy">2025 · INTERNATIONAL</div><h4>Oxford-Stanford-Taejae AI Policy Debate — 1st Place</h4><p>AI-powered sustainability policy debate</p></div>
+      <div class="honor reveal"><div class="hy">2025 · INTERNATIONAL</div><h4>International Robot Olympiad — 2nd Place</h4><p>Autonomous Driving category, Korea</p></div>
+      <div class="honor reveal"><div class="hy">2024 · NATIONAL</div><h4>KSCI Winter Conference — Excellence Paper Award</h4><p>Korea Society of Computer and Information</p></div>
+      <div class="honor reveal"><div class="hy">2024 · NATIONAL</div><h4>CoGAI Interactive GPT Contest — AI Leader Award</h4><p>Generative-AI application design</p></div>
+      <div class="honor reveal"><div class="hy">2023 · INTERNATIONAL</div><h4>Aramco World Coding Cup — 2nd Place</h4><p>International programming competition</p></div>
+      <div class="honor reveal"><div class="hy">2023 · NATIONAL</div><h4>Kyungam Bio Youth Camp — 1st Place Essay</h4><p>Published in the KSMCB newsletter (Korean Society for Molecular and Cellular Biology)</p></div>
+      <div class="honor reveal"><div class="hy">2022 · NATIONAL</div><h4>KSME National Student Design — Gold Prize</h4><p>Korean Society of Mechanical Engineers (Bronze, 2023)</p></div>
+      <div class="honor reveal"><div class="hy">2023 · CIVIC</div><h4>Gangnam-gu Volunteer Service Recognition</h4><p>Citation from the District Mayor</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE ============ -->
+<section id="service">
+  <div class="wrap">
+    <span class="kicker reveal">Teaching &amp; Service</span>
+    <h2 class="reveal">Research is for people</h2>
+    <div class="svc-grid">
+      <div class="svc reveal"><span class="n">2×</span><h4>STEM Instructor, Cambodia</h4><p>Two summers in Phnom Penh (KOICA / Korea Productivity Center) teaching Arduino, sensors, 3D modeling and C programming to 30 high-school science teachers — materials later reused across four additional provinces.</p></div>
+      <div class="svc reveal"><span class="n">8</span><h4>Robotics Mentor</h4><p>Mentored eight elementary students for World Robot Olympiad qualifiers through weekly build-test-improve cycles — two teams advanced to regional finals.</p></div>
+      <div class="svc reveal"><span class="n">537h</span><h4>Volunteer Hours</h4><p>470 translated sponsor letters for children in developing countries · 180 h of weekly meal delivery to elderly residents · 155 h surveying endangered amphibians for municipal conservation records.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker reveal">Contact</span>
+    <h2 class="reveal">Let's build technology that cares.</h2>
+    <p class="lead reveal">I am applying to PhD programs for Fall 2027 in biomedical engineering and computer science.<br>If my work resonates with your lab's, I would love to hear from you.</p>
+    <a class="btn btn-primary reveal" href="mailto:daheechun@taejae.ac.kr">daheechun@taejae.ac.kr</a>
+    <div class="links reveal">
+      <a href="https://www.linkedin.com/in/daheechun" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://doi.org/10.1145/3706599.3720308" target="_blank" rel="noopener">CHI 2025 Paper</a>
+      <a href="https://doi.org/10.9708/jksci.2025.30.06.147" target="_blank" rel="noopener">JKSCI Paper</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Dahee Chun · Taejae University, Seoul · <a href="mailto:daheechun@taejae.ac.kr">daheechun@taejae.ac.kr</a></div>
+</footer>
+
+<script>
+// sticky nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+nav.classList.toggle('scrolled',scrollY>40);
+// mobile menu
+const btn=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+btn.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
