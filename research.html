@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research — Dahee Chun</title>
+<meta name="description" content="Dahee Chun's research: wearable health sensing, EEG affective computing, human-centered assistive design, and bio-optical imaging — six projects in depth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>〰️</text></svg>">
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">Dahee <b>Chun</b></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html" class="active">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="journey.html">Journey &amp; Honors</a></li>
+      <li><a href="service.html">Teaching &amp; Service</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Research</span>
+    <h1>Six projects, one conviction:<br>technology must earn its claims.</h1>
+    <p>Wearable sensing validated against ground truth · EEG decoded for people who cannot speak · assistive systems that won the world's top HCI design competition · and living tissue turned transparent.</p>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+
+    <div class="proj reveal" id="hci">
+      <div class="meta">
+        <span class="venue" style="--vc:#e2725b">ACM CHI 2025</span>
+        <span class="year">2025</span>
+        <span class="role">First author · Yokohama, Japan</span>
+      </div>
+      <div>
+        <h3>Watch-Out <span class="award">🏆 1st Place Worldwide, Student Design Competition</span></h3>
+        <p class="sub">Real-time tracking and assistance for wandering Alzheimer's patients using wearable technology</p>
+        <figure class="pfig">
+          <a href="assets/watchout-poster.jpg" target="_blank" rel="noopener"><img src="assets/watchout-poster.jpg" alt="Watch-Out research poster presented at ACM CHI 2025" loading="lazy"></a>
+          <figcaption>Our poster at ACM CHI 2025, Yokohama — persona research, system design, smartwatch digital compass, and the NFC smart-lock prototype. Click to enlarge.</figcaption>
+        </figure>
+        <p>Six in ten people with dementia will wander. Existing solutions either confine patients or put caregivers under constant strain. Watch-Out takes a different stance: preserve the patient's autonomy first, and let technology intervene progressively.</p>
+        <ul>
+          <li>Integrated smartwatch + NFC smart door lock + caregiver app with real-time GPS and geofencing</li>
+          <li>A haptic-and-voice digital compass guides safe, independent walks home</li>
+          <li>Layered intervention: conscious-exit verification → guidance → community-assisted emergency response</li>
+        </ul>
+        <div class="gallery" style="margin:6px 0 16px">
+          <figure class="reveal"><img src="assets/chi-poster-session.jpg" alt="Presenting Watch-Out to attendees at the CHI 2025 poster session" loading="lazy"><figcaption>Presenting to judges and attendees at CHI 2025 — the session that won 1st place.</figcaption></figure>
+          <figure class="reveal"><img src="assets/lock2.jpg" alt="Tagging the smartwatch on the NFC smart door lock prototype" loading="lazy"><figcaption>The working prototype: tagging the smartwatch on our NFC smart lock.</figcaption></figure>
+          <figure class="reveal"><img src="assets/chi-cert.jpg" alt="CHI 2025 Student Design Competition Winner certificate" loading="lazy"><figcaption>Student Design Competition — Winner, ACM CHI 2025.</figcaption></figure>
+        </div>
+        <p class="doi">DOI: <a href="https://doi.org/10.1145/3706599.3720308" target="_blank" rel="noopener">10.1145/3706599.3720308</a></p>
+        <div class="tags"><span>Wearables</span><span>Accessibility</span><span>Interaction Design</span><span>GPS / Geofencing</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal" id="wearable">
+      <div class="meta">
+        <span class="venue" style="--vc:#3e7c8f">Solo Research</span>
+        <span class="year">2026</span>
+        <span class="role">Sole author</span>
+      </div>
+      <div>
+        <h3>Do Wearable Signals Track Felt Stress?</h3>
+        <p class="sub">A rigorous validation of EDA, heart rate &amp; skin temperature against self-reported stress (Empatica E4, n = 33)</p>
+        <figure class="pfig">
+          <svg viewBox="0 0 1200 210" role="img" aria-label="Stylized EDA waveform with scattered data points and a flat regression line">
+            <rect width="1200" height="210" fill="#eef4f5"/>
+            <path d="M0,120 C40,118 60,116 80,110 C95,105 100,70 112,66 C124,62 130,95 150,104 C180,116 220,112 260,108 C300,104 320,60 338,58 C356,56 362,92 390,102 C440,118 500,110 560,106 C620,102 640,75 660,72 C680,69 690,98 720,104 C780,115 840,108 900,105 C960,102 980,66 1000,64 C1020,62 1030,94 1060,102 C1110,113 1160,108 1200,106" fill="none" stroke="#3e7c8f" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+            <g fill="#43506b" opacity=".38">
+              <circle cx="120" cy="55" r="6"/><circle cx="205" cy="150" r="6"/><circle cx="300" cy="88" r="6"/><circle cx="392" cy="164" r="6"/><circle cx="472" cy="52" r="6"/><circle cx="558" cy="132" r="6"/><circle cx="648" cy="60" r="6"/><circle cx="735" cy="158" r="6"/><circle cx="822" cy="80" r="6"/><circle cx="905" cy="146" r="6"/><circle cx="992" cy="58" r="6"/><circle cx="1082" cy="138" r="6"/>
+            </g>
+            <line x1="60" y1="106" x2="1140" y2="100" stroke="#e2725b" stroke-width="4" stroke-dasharray="14 10" stroke-linecap="round"/>
+            <text x="1140" y="82" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#e2725b">r&#8347; &#8776; 0 &#183; the honest flat line</text>
+          </svg>
+          <figcaption>The finding, drawn: however the points scatter, the regression stays flat — felt stress and wearable signals refused to correlate.</figcaption>
+        </figure>
+        <p>Hundreds of millions of wearables report a "stress score" — but do the underlying signals track how stressed people actually feel? I designed and executed this study alone, end to end.</p>
+        <ul>
+          <li>Showed mean-EDA suffers cancellation artifacts on wrist devices; introduced an EDA-variability (SD) feature instead</li>
+          <li>3σ artifact removal, baseline-delta normalization, Spearman + paired t-tests across cognitive vs. emotional stressors</li>
+          <li>Result: a robust null — no signal tracked felt stress in any of six conditions, while subjective ratings differed sharply (p &lt; .001)</li>
+          <li>A direct empirical challenge to the validity of commercial wearable stress scores</li>
+        </ul>
+        <div class="tags"><span>EDA / GSR</span><span>Signal Processing</span><span>Statistics</span><span>Digital-Health Validation</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal" id="neural">
+      <div class="meta">
+        <span class="venue" style="--vc:#7a5ba6">ACM DIS 2026</span>
+        <span class="year">2026</span>
+        <span class="role">First author · submitted</span>
+      </div>
+      <div>
+        <h3>NeuroMuse+</h3>
+        <p class="sub">A multisensory installation for shared emotional expression between locked-in patients and caregivers</p>
+        <figure class="pfig">
+          <img src="assets/neuromuse.jpg" alt="NeuroMuse+ concept: two EEG streams rendered as one shared light atmosphere" loading="lazy">
+          <figcaption>Concept from our DIS 2026 submission — patient and caregiver each drive a water-ripple projector; their emotions overlap into one shared atmosphere.</figcaption>
+        </figure>
+        <p>For people with late-stage ALS and locked-in syndrome, emotion doesn't disappear — it becomes trapped. NeuroMuse+ asks a new question: not "how can patients speak?", but <i>"how can emotional presence be shared?"</i></p>
+        <ul>
+          <li>BiLSTM decodes 7 emotions from EEG (SEED-VII); a temporal-cropping preprocessing step raised accuracy 45.4% → 56% (+10 pp over XGBoost / CNN / Transformer baselines)</li>
+          <li>Predictions map to Valence-Arousal-Dominance and drive overlapping water-ripple light projections — two people's emotions in one shared atmosphere</li>
+          <li>Ethics by design: no readable emotion labels; ambient rendering resists emotional surveillance of vulnerable users</li>
+        </ul>
+        <div class="tags"><span>EEG</span><span>BiLSTM</span><span>Affective Computing</span><span>ALS / Locked-in</span><span>Installation</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#5b7c99">ML Systems</span>
+        <span class="year">2026</span>
+        <span class="role">Co-author · team of 3</span>
+      </div>
+      <div>
+        <h3>PACE AI — Detecting Intoxication from Smartphone Accelerometry</h3>
+        <p class="sub">Four model families, one honest evaluation (UCI Bar Crawl, 27k windows, 13 subjects)</p>
+        <figure class="pfig">
+          <svg viewBox="0 0 1200 210" role="img" aria-label="Stylized log-mel spectrogram with an overlaid gait accelerometer trace">
+            <rect width="1200" height="210" fill="#101d33"/>
+            <g opacity=".9">
+              <rect x="20"  y="150" width="52" height="45" fill="#22406b"/><rect x="80"  y="118" width="52" height="77" fill="#2c5487"/><rect x="140" y="88"  width="52" height="107" fill="#3e7c8f"/><rect x="200" y="132" width="52" height="63" fill="#22406b"/><rect x="260" y="60"  width="52" height="135" fill="#4f94a4"/><rect x="320" y="105" width="52" height="90" fill="#2c5487"/><rect x="380" y="76"  width="52" height="119" fill="#3e7c8f"/><rect x="440" y="140" width="52" height="55" fill="#22406b"/><rect x="500" y="52"  width="52" height="143" fill="#5da9b8"/><rect x="560" y="96"  width="52" height="99" fill="#2c5487"/><rect x="620" y="70"  width="52" height="125" fill="#3e7c8f"/><rect x="680" y="126" width="52" height="69" fill="#22406b"/><rect x="740" y="58"  width="52" height="137" fill="#4f94a4"/><rect x="800" y="110" width="52" height="85" fill="#2c5487"/><rect x="860" y="82"  width="52" height="113" fill="#3e7c8f"/><rect x="920" y="136" width="52" height="59" fill="#22406b"/><rect x="980" y="64"  width="52" height="131" fill="#4f94a4"/><rect x="1040" y="100" width="52" height="95" fill="#2c5487"/><rect x="1100" y="122" width="52" height="73" fill="#22406b"/>
+            </g>
+            <path d="M0,70 L60,74 L90,40 L120,96 L150,66 L200,72 L235,34 L268,100 L300,60 L360,70 L395,42 L430,92 L465,58 L520,68 L560,30 L595,104 L630,62 L690,70 L725,44 L760,90 L800,58 L860,66 L900,36 L935,98 L970,60 L1030,68 L1070,46 L1105,88 L1140,60 L1200,66" fill="none" stroke="#e2725b" stroke-width="3.5" stroke-linejoin="round" opacity=".95"/>
+            <text x="30" y="38" font-family="Georgia,serif" font-style="italic" font-size="21" fill="#e8b9ad">gait, heard as sound — 10-second windows, judged fairly</text>
+          </svg>
+          <figcaption>Motif: raw accelerometer gait (coral) over its log-mel spectrogram (blues) — the two representations our Conformer and classical models competed on.</figcaption>
+        </figure>
+        <p>Can a pocketed phone tell when its owner is over the legal limit? More interesting than the answer: what it takes to evaluate that claim honestly.</p>
+        <ul>
+          <li>L2 logistic, tree ensembles, a Conformer on log-mel spectrograms, and a cost-sensitive POMDP with Bayesian belief filtering — all under strict participant-disjoint 5-fold CV</li>
+          <li>Traced the POMDP's failure to an information bottleneck (~0.02 bits/window) — objective-function curvature, not architecture, drives behavior</li>
+          <li>Closed with sample-bias analysis and a three-tier human-in-the-loop deployment protocol</li>
+        </ul>
+        <div class="tags"><span>Conformer</span><span>POMDP</span><span>Mobile Sensing</span><span>Responsible AI</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal">
+      <div class="meta">
+        <span class="venue" style="--vc:#b0652f">JKSCI Journal</span>
+        <span class="year">2025</span>
+        <span class="role">First author · patent filed</span>
+      </div>
+      <div>
+        <h3>AI-Driven Smart IoT Security &amp; Disaster Window</h3>
+        <p class="sub">Journal of the Korea Society of Computer and Information 30(6) · Korean patent application 10-2026-0029503</p>
+        <p>Security bars protect homes — until a fire turns them into a trap. This system fuses in-home sensors, meteorological data, and official disaster alerts to release the bars exactly when escape matters.</p>
+        <ul>
+          <li>Detects fire/flood events 127 seconds earlier at 98.7% accuracy via multi-source sensor fusion</li>
+          <li>Rapid actuation releases fixed bars within 5 seconds of automated threat verification</li>
+          <li>Sensor cross-checking + probabilistic thresholds + backup power → 98% operational stability, 89.5% faster evacuation</li>
+        </ul>
+        <div class="gallery" style="margin:6px 0 16px">
+          <figure class="reveal"><img src="assets/window2.jpg" alt="The smart security window prototype on the lab bench" loading="lazy"><figcaption>The real thing — our working prototype on the bench, wired for testing.</figcaption></figure>
+          <figure class="reveal"><img src="assets/window1.jpg" alt="Top view of the prototype frame showing the actuation rails" loading="lazy"><figcaption>Actuation rails and release mechanism, top view.</figcaption></figure>
+          <figure class="reveal"><img src="assets/window3.jpg" alt="Close-up of the servo actuator module" loading="lazy"><figcaption>The 5-second release: servo actuator module, close up.</figcaption></figure>
+        </div>
+        <p class="doi">DOI: <a href="https://doi.org/10.9708/jksci.2025.30.06.147" target="_blank" rel="noopener">10.9708/jksci.2025.30.06.147</a></p>
+        <div class="tags"><span>Sensor Fusion</span><span>IoT</span><span>Embedded Control</span><span>Safety Engineering</span></div>
+      </div>
+    </div>
+
+    <div class="proj reveal" id="bioptics">
+      <div class="meta">
+        <span class="venue" style="--vc:#7a5ba6">Research Internship</span>
+        <span class="year">2026</span>
+        <span class="role">Self-designed protocol</span>
+      </div>
+      <div>
+        <h3>Tartrazine Optical Clearing for Live Stem-Cell Imaging</h3>
+        <p class="sub">Extending the "transparent mouse" (Science 2024 lineage) to live 2D stem cells and 3D embryoid bodies</p>
+        <figure class="pfig">
+          <svg viewBox="0 0 1200 200" role="img" aria-label="Cells becoming progressively transparent under a light beam">
+            <rect width="1200" height="200" fill="#f5f0fa"/>
+            <path d="M120,0 L60,200 L340,200 L280,0 Z" fill="#e0a93f" opacity=".16"/>
+            <g>
+              <circle cx="200" cy="100" r="52" fill="#7a5ba6" opacity=".92"/><circle cx="200" cy="100" r="30" fill="#5d4382" opacity=".9"/>
+              <circle cx="400" cy="100" r="52" fill="#7a5ba6" opacity=".62"/><circle cx="400" cy="100" r="30" fill="#5d4382" opacity=".6"/>
+              <circle cx="600" cy="100" r="52" fill="#7a5ba6" opacity=".38"/><circle cx="600" cy="100" r="30" fill="#5d4382" opacity=".36"/>
+              <circle cx="800" cy="100" r="52" fill="#7a5ba6" opacity=".18"/><circle cx="800" cy="100" r="30" fill="#5d4382" opacity=".17"/>
+              <circle cx="1000" cy="100" r="52" fill="none" stroke="#7a5ba6" stroke-width="2.5" opacity=".55" stroke-dasharray="6 7"/><circle cx="1000" cy="100" r="30" fill="none" stroke="#5d4382" stroke-width="2" opacity=".45" stroke-dasharray="5 6"/>
+            </g>
+            <g font-family="Georgia,serif" font-style="italic" font-size="21" fill="#5d4382"><text x="1120" y="104" text-anchor="end">&#8230; and light passes through</text></g>
+            <text x="70" y="186" font-family="Inter,sans-serif" font-size="16" fill="#43506b">tartrazine 0.47 M &#183; refractive-index matching &#183; reversible</text>
+          </svg>
+          <figcaption>The idea, drawn: as refractive indices match, scattering fades — living cells turn optically transparent, then return.</figcaption>
+        </figure>
+        <p>A common food dye can make living tissue transparent through refractive-index matching. No study had tested this across a 2D-to-3D stem-cell system — so I designed the protocol myself.</p>
+        <ul>
+          <li>Fixed 0.47 M validated baseline; cryoprotectant co-formulations dosed for equal refractive-index contribution, with DMSO honestly capped at its safety limit</li>
+          <li>Staged 2D → embryoid-body testing with osmolality-matched controls to separate osmotic from mechanical protection</li>
+          <li>2-photon imaging-depth and reversibility validation as the end-point</li>
+        </ul>
+        <div class="tags"><span>Bio-Optics</span><span>Tissue Clearing</span><span>Stem Cells</span><span>2-Photon Imaging</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" style="padding-top:60px">
+  <div class="wrap">
+    <span class="kicker reveal">Contact</span>
+    <h2 class="reveal">Let's build technology that cares.</h2>
+    <p class="lead reveal">Prospective PhD student, Fall 2027 — biomedical engineering &amp; computer science.</p>
+    <a class="btn btn-primary reveal" href="mailto:daheechun@taejae.ac.kr">daheechun@taejae.ac.kr</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Dahee Chun · Taejae University, Seoul · <a href="mailto:daheechun@taejae.ac.kr">daheechun@taejae.ac.kr</a></div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
